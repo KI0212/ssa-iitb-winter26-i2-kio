@@ -1,0 +1,28 @@
+@'
+# Vivado & xsim generated artifacts
+xsim.dir/
+.Xil/
+*.log
+*.jou
+*.pb
+*.wdb
+*.str
+*.xpr
+*.bit
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/
+
+# Keep official submission logs inside results/
+!results/*.log
+!results/*.rpt
+!results/*.csv
+
+# Python environment & local scratchpad
+.venv/
+__pycache__/
+'@ | Set-Content -Path .gitignore -Encoding utf8
