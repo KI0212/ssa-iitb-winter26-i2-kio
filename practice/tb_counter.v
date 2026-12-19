@@ -26,5 +26,5 @@ module tb_counter;
         end
 
         $finish;
-    end 
+    end
 endmodule
