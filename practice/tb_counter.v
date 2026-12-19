@@ -16,13 +16,13 @@ module tb_counter;
     initial begin
         repeat (2) @(posedge clk);
         #1;
-        $display("t=%0 ns | rst=%b | count=%0d (after reset)",$time,rst,count);
+        $display("t=%0d ns | rst=%b | count=%0d (after reset)",$time,rst,count);
         rst=0;
 
         repeat (6) begin
             @(posedge clk);
             #1;
-            $display("t=%0t ns | rst=%b | count=%0d", $time, rst, count);
+            $display("t=%0d ns | rst=%b | count=%0d", $time, rst, count);
         end
 
         $finish;
