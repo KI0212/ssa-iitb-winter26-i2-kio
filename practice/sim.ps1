@@ -1,13 +1,16 @@
 param(
     [string]$name,
+    [string[]]$deps = @(),
     [switch]$wave
 )
 
+$files = @("$name.v", "tb_$name.v") + ($deps | ForEach-Object { "$_.v" })
+
 try {
     if ($wave) {
-        xvlog "$name.v" "tb_$name.v" && xelab "tb_$name" -debug typical -s "sim_$name" && xsim "sim_$name" -gui
+        xvlog $files && xelab "tb_$name" -debug typical -s "sim_$name" && xsim "sim_$name" -gui
     } else {
-        xvlog "$name.v" "tb_$name.v" && xelab "tb_$name" -s "sim_$name" && xsim "sim_$name" -runall
+        xvlog $files && xelab "tb_$name" -s "sim_$name" && xsim "sim_$name" -runall
     }
 }
 finally {
